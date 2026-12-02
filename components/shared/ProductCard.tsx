@@ -6,7 +6,7 @@ import type { Product } from "@/lib/types";
 type Props = {
   product: Product;
   onOpen?: (product: Product) => void;
-  tone?: "light" | "dark" | "forest";
+  tone?: "light" | "dark" | "heritage";
   layout?: "grid" | "editorial" | "minimal" | "compact";
 };
 
@@ -19,8 +19,8 @@ export function ProductCard({
   const text =
     tone === "dark"
       ? "text-white"
-      : tone === "forest"
-        ? "text-[#F4F4F6]"
+      : tone === "heritage"
+        ? "text-[#F8F4EC]"
         : "text-[#161616]";
   const muted = tone === "light" ? "text-[#6B6B73]" : "text-white/65";
 

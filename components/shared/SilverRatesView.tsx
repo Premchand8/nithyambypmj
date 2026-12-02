@@ -8,7 +8,7 @@ import {
 import { SampleBadge } from "@/components/shared/SampleBadge";
 import { Breadcrumbs, type BreadcrumbItem } from "@/components/shared/Breadcrumbs";
 
-type Tone = "dark" | "light" | "forest";
+type Tone = "dark" | "light" | "heritage";
 
 const styles: Record<
   Tone,
@@ -21,41 +21,41 @@ const styles: Record<
     tile: string;
     hairline: string;
     headBg: string;
-    crumb: "dark" | "light" | "forest" | "gold";
+    crumb: "dark" | "light" | "heritage" | "gold" | "silver";
   }
 > = {
   dark: {
     section: "text-[#F4F4F6]",
-    eyebrow: "text-[#B8883A]",
+    eyebrow: "text-[#C0C0C8]",
     title: "text-white",
     muted: "text-white/55",
     accent: "text-[#E8C17A]",
     tile: "border-white/10 bg-white/[0.04]",
     hairline: "border-white/10",
     headBg: "bg-white/[0.04]",
-    crumb: "gold",
+    crumb: "silver",
   },
   light: {
     section: "text-[#161616]",
     eyebrow: "text-[#6B6B73]",
-    title: "text-[#0A0A0A]",
+    title: "text-[#181049]",
     muted: "text-[#5F5F67]",
-    accent: "text-[#302850]",
+    accent: "text-[#181049]",
     tile: "border-[#E8E4E2] bg-[#F7F3EF]",
     hairline: "border-[#E6E1DC]",
     headBg: "bg-[#F4F0EC]",
     crumb: "light",
   },
-  forest: {
-    section: "text-[#F4F4F6]",
+  heritage: {
+    section: "text-[#F8F4EC]",
     eyebrow: "text-[#E8C17A]",
-    title: "text-[#F4F4F6]",
-    muted: "text-[#D5D8C8]/65",
+    title: "text-[#F8F4EC]",
+    muted: "text-[#E8D5D0]/65",
     accent: "text-[#E8C17A]",
-    tile: "border-[#E8C17A]/20 bg-[#15261B]/80",
+    tile: "border-[#E8C17A]/20 bg-[#3D0E16]/80",
     hairline: "border-[#E8C17A]/20",
-    headBg: "bg-[#15261B]",
-    crumb: "forest",
+    headBg: "bg-[#3D0E16]",
+    crumb: "heritage",
   },
 };
 

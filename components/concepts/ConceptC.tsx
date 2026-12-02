@@ -49,7 +49,7 @@ export function ConceptC({
 
   return (
     <div
-      className={`relative bg-[#111111] text-[#EDEDED] [--font-display:var(--font-instrument)] ${
+      className={`relative bg-[#0E0E12] text-[#EDEDED] [--font-display:var(--font-cinzel)] ${
         page === "product" ? "h-svh overflow-hidden" : "min-h-dvh"
       }`}
     >
@@ -70,18 +70,21 @@ export function ConceptC({
             overlayClassName="bg-gradient-to-t from-black via-black/45 to-black/30"
           >
             <div className="flex flex-1 flex-col justify-end px-5 pb-16 pt-28 sm:px-8 sm:pb-20 md:px-12 md:pb-24">
-              <h1 className="max-w-4xl font-[family-name:var(--font-instrument)] text-5xl leading-[0.92] tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
-                The silver
+              <p className="mb-4 font-[family-name:var(--font-baskerville)] text-[11px] uppercase tracking-[0.32em] text-[#C0C0C8]">
+                Introducing
+              </p>
+              <h1 className="max-w-4xl font-[family-name:var(--font-cinzel)] text-5xl leading-[0.92] tracking-[0.02em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+                Silver,
                 <br />
-                chapter.
+                crafted to perfection.
               </h1>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-white/70 md:text-base">
-                Handcrafted silver jewellery by PMJ Jewels - photography first.
+              <p className="mt-5 max-w-md font-[family-name:var(--font-baskerville)] text-sm leading-relaxed text-white/70 md:text-base">
+                Handcrafted Silver by PMJ Jewels - an editorial look at the craft.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate("shop")}
-                className="mt-8 w-fit bg-white px-6 py-3.5 text-[11px] uppercase tracking-[0.22em] text-black"
+                className="mt-8 w-fit bg-white px-6 py-3.5 font-[family-name:var(--font-cinzel)] text-[11px] uppercase tracking-[0.22em] text-[#181049]"
               >
                 Open the lookbook
               </button>
@@ -91,10 +94,10 @@ export function ConceptC({
           <section className="px-5 py-16 sm:px-8 md:px-12 md:py-24">
             <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[#1F6B4F]">
+                <p className="font-[family-name:var(--font-baskerville)] text-[11px] uppercase tracking-[0.28em] text-[#C0C0C8]">
                   In focus
                 </p>
-                <h2 className="mt-4 font-[family-name:var(--font-instrument)] text-4xl leading-tight md:text-5xl">
+                <h2 className="mt-4 font-[family-name:var(--font-cinzel)] text-4xl leading-tight tracking-[0.02em] md:text-5xl">
                   Pieces in frame
                 </h2>
                 <p className="mt-4 text-sm text-white/55">Sample pricing only.</p>
@@ -126,10 +129,10 @@ export function ConceptC({
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/25" />
             <div className="relative z-10 flex min-h-[70svh] items-end px-5 py-14 sm:px-8 md:px-12">
               <div className="max-w-3xl">
-                <p className="text-[11px] uppercase tracking-[0.28em] text-[#C4898E]">
+                <p className="text-[11px] uppercase tracking-[0.28em] text-[#C0C0C8]">
                   What patrons say
                 </p>
-                <p className="mt-4 font-[family-name:var(--font-instrument)] text-3xl leading-snug md:text-4xl">
+                <p className="mt-4 font-[family-name:var(--font-cinzel)] text-3xl leading-snug md:text-4xl">
                   “{sampleTestimonials[0].quote}”
                 </p>
                 <p className="mt-4 text-xs uppercase tracking-[0.2em] text-white/45">
@@ -144,7 +147,7 @@ export function ConceptC({
       {page === "shop" && (
         <section className="px-5 pb-16 pt-8 sm:px-8 md:px-12 md:pb-20 md:pt-10">
           <Breadcrumbs items={crumbs} tone="dark" />
-          <h1 className="font-[family-name:var(--font-instrument)] text-4xl leading-none md:text-6xl">
+          <h1 className="font-[family-name:var(--font-cinzel)] text-4xl leading-none md:text-6xl">
             Lookbook
           </h1>
           <p className="mt-2 text-sm text-white/55">Sample catalogue only</p>
@@ -179,10 +182,10 @@ export function ConceptC({
               />
             </div>
             <div className="flex flex-col justify-center px-5 py-5 sm:px-8 md:overflow-y-auto md:px-10 md:py-6">
-              <p className="text-[11px] uppercase tracking-[0.28em] text-[#C4898E]">
+              <p className="text-[11px] uppercase tracking-[0.28em] text-[#C0C0C8]">
                 Feature · {activeProduct.sku}
               </p>
-              <h1 className="mt-2 font-[family-name:var(--font-instrument)] text-2xl leading-none sm:text-3xl md:text-4xl">
+              <h1 className="mt-2 font-[family-name:var(--font-cinzel)] text-2xl leading-none sm:text-3xl md:text-4xl">
                 {activeProduct.name}
               </h1>
               <p className="mt-3 max-w-md text-sm leading-6 text-white/65">
@@ -216,7 +219,7 @@ export function ConceptC({
         <section className="px-5 pb-20 pt-10 sm:px-8 md:px-12 md:pb-24">
           <Breadcrumbs items={crumbs} tone="dark" />
           <div className="mx-auto mt-2 grid max-w-7xl gap-10 md:grid-cols-2">
-            <h1 className="font-[family-name:var(--font-instrument)] text-5xl leading-none md:text-7xl lg:text-8xl">
+            <h1 className="font-[family-name:var(--font-cinzel)] text-5xl leading-none md:text-7xl lg:text-8xl">
               About
             </h1>
             <div>
@@ -241,7 +244,7 @@ export function ConceptC({
       {page === "contact" && (
         <section className="flex min-h-[70svh] flex-col justify-center px-5 py-20 sm:px-8 md:px-12">
           <Breadcrumbs items={crumbs} tone="dark" />
-          <h1 className="font-[family-name:var(--font-instrument)] text-5xl md:text-7xl lg:text-8xl">
+          <h1 className="font-[family-name:var(--font-cinzel)] text-5xl md:text-7xl lg:text-8xl">
             Do get in touch
           </h1>
           <p className="mt-6 max-w-md text-sm text-white/60">

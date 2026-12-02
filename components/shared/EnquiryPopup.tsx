@@ -25,11 +25,11 @@ type Tone = {
 
 const tones: Record<DesignId, Tone> = {
   A: {
-    panel: "border-[#B8883A]/35 bg-[#0F0F0F] text-[#F4F4F6]",
+    panel: "border-[#C0C0C8]/35 bg-[#120B36] text-[#F4F4F6]",
     muted: "text-white/55",
     input:
-      "border-[#B8883A]/30 bg-[#0A0A0A] text-white placeholder:text-white/35 focus:border-[#E8C17A]",
-    primary: "bg-[#B8883A] text-[#0A0A0A] hover:brightness-105",
+      "border-[#C0C0C8]/30 bg-[#181049] text-white placeholder:text-white/35 focus:border-[#E8C17A]",
+    primary: "bg-[#C0C0C8] text-[#181049] hover:brightness-105",
     accent: "text-[#E8C17A]",
     check: "border-[#E8C17A]/50 text-[#E8C17A]",
   },
@@ -37,26 +37,26 @@ const tones: Record<DesignId, Tone> = {
     panel: "border-[#E8E4E2] bg-white text-[#161616]",
     muted: "text-[#6B6B73]",
     input:
-      "border-[#E0DCD9] bg-[#FAF8F7] text-[#161616] placeholder:text-[#9A9AA3] focus:border-[#302850]",
-    primary: "bg-[#302850] text-white hover:bg-[#241E3D]",
-    accent: "text-[#302850]",
-    check: "border-[#302850]/35 text-[#302850]",
+      "border-[#E0DCD9] bg-[#FAF8F7] text-[#161616] placeholder:text-[#9A9AA3] focus:border-[#181049]",
+    primary: "bg-[#181049] text-white hover:bg-[#120B36]",
+    accent: "text-[#181049]",
+    check: "border-[#181049]/35 text-[#181049]",
   },
   C: {
-    panel: "border-white/15 bg-[#151515] text-[#EDEDED]",
+    panel: "border-white/15 bg-[#16161C] text-[#EDEDED]",
     muted: "text-white/55",
     input:
-      "border-white/15 bg-[#111111] text-white placeholder:text-white/35 focus:border-white/40",
-    primary: "bg-white text-black hover:bg-white/90",
-    accent: "text-[#C4898E]",
-    check: "border-[#C4898E]/50 text-[#C4898E]",
+      "border-white/15 bg-[#0E0E12] text-white placeholder:text-white/35 focus:border-white/40",
+    primary: "bg-white text-[#181049] hover:bg-white/90",
+    accent: "text-[#C0C0C8]",
+    check: "border-[#C0C0C8]/50 text-[#C0C0C8]",
   },
   D: {
-    panel: "border-[#E8C17A]/30 bg-[#15261B] text-[#F8F4EC]",
-    muted: "text-[#D5D8C8]/80",
+    panel: "border-[#E8C17A]/30 bg-[#3D0E16] text-[#F8F4EC]",
+    muted: "text-[#E8D5D0]/80",
     input:
-      "border-[#E8C17A]/25 bg-[#1B3022] text-[#F8F4EC] placeholder:text-[#D5D8C8]/45 focus:border-[#E8C17A]",
-    primary: "bg-[#C9893A] text-[#1B3022] hover:brightness-105",
+      "border-[#E8C17A]/25 bg-[#5C1520] text-[#F8F4EC] placeholder:text-[#E8D5D0]/45 focus:border-[#E8C17A]",
+    primary: "bg-[#E8C17A] text-[#3D0E16] hover:brightness-105",
     accent: "text-[#E8C17A]",
     check: "border-[#E8C17A]/45 text-[#E8C17A]",
   },

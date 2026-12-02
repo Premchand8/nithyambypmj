@@ -1,55 +1,70 @@
 /**
- * Brand tokens derived from Nithyam logos + product photography
- * (ToWebP pack and chat attachments - same imagery).
+ * Brand tokens from Nithyam Brand Guidelines (PMJ) + product photography.
  *
- * Photo direction confirmed: forest/emerald studio backdrops, oxidised silver,
- * soft rose/pink florals, warm gold bokeh, occasional ruby/emerald gem accents.
- * Logo indigo #302850 kept as a secondary brand cue from logo lockup.
- * Tagline from logo: "Handcrafted Silver by PMJ JEWELS".
+ * Guidelines:
+ * - Primary navy #181049 (cover / logo fields); logo indigo #302850
+ * - Logo: white on navy; navy on white or silver (never white on silver)
+ * - Brand font: Baskerville (Regular + Italic); alternative: Trajan Pro → Cinzel
+ * - Pattern: ornate lotus motif - light grey on white, or tone-on-tone on navy
+ * - Mood: oxidised silver, burgundy/maroon velvet, peach cream, royal blue,
+ *   terracotta, rose petals, peacock accents, aged gold/brass
+ * - Messaging: "Handcrafted Silver by PMJ Jewels" · "Silver, crafted to perfection."
  */
 
 export const brand = {
   name: "Nithyam",
   parentLine: "Handcrafted Silver by PMJ Jewels",
   shortParent: "by PMJ Jewels",
+  tagline: "Silver, crafted to perfection.",
   logos: {
     lightOnBlack: "/references/nithyam_logo_final_9jul-1.png",
     indigoOnBlack: "/references/nithyam_logo_final_9jul-2.png",
     light: "/references/nithyam_logo_white.png",
     indigo: "/references/nithyam_logo_indigo.png",
   },
-  /** Shared photography-derived tokens */
+  patterns: {
+    light: "/brand/pattern-light-tile.png",
+    navy: "/brand/pattern-navy-tile.png",
+  },
+  /** Guideline + photography-derived tokens */
   colours: {
+    navy: "#181049",
+    navyDeep: "#120B36",
+    indigo: "#302850",
     black: "#0A0A0A",
     charcoal: "#161616",
-    indigo: "#302850",
     silver: "#C0C0C8",
     silverMuted: "#8A8A92",
+    silverFoil: "#D8D8DE",
     oxidized: "#6E6E74",
     mist: "#F3F1F2",
     paper: "#FAF8F7",
-    forest: "#1B3022",
-    emerald: "#245448",
-    moss: "#183C24",
-    gold: "#B8883A",
-    goldSoft: "#E8C17A",
+    peach: "#F5E6D8",
+    cream: "#F7F0E8",
+    burgundy: "#5C1520",
+    burgundyDeep: "#3D0E16",
+    maroon: "#6B1C28",
     rose: "#D4A5A5",
     roseDeep: "#C4898E",
-    ruby: "#7A1F2B",
+    crimson: "#9B1C2E",
+    terracotta: "#B85A2A",
+    gold: "#B8883A",
+    goldSoft: "#E8C17A",
+    royal: "#1E3A8A",
+    peacock: "#0E7490",
     gemEmerald: "#1F6B4F",
   },
   /**
-   * Per-concept palettes (A-D) - distinct emphases from the same photo set.
-   * Not just hue swaps: each concept leans on different layout + accent pairing.
+   * Per-concept palettes (A-D) - distinct emphases, all grounded in the guidelines.
    */
   conceptPalettes: {
     A: {
       label: "Classic Luxury",
-      bg: "#0A0A0A",
-      surface: "#121212",
+      bg: "#181049",
+      surface: "#120B36",
       fg: "#F4F4F6",
       muted: "rgba(244,244,246,0.6)",
-      accent: "#B8883A",
+      accent: "#C0C0C8",
       accentSoft: "#E8C17A",
       metal: "#C0C0C8",
     },
@@ -59,38 +74,38 @@ export const brand = {
       surface: "#FFFFFF",
       fg: "#161616",
       muted: "#6B6B73",
-      accent: "#302850",
-      accentSoft: "#D4A5A5",
+      accent: "#181049",
+      accentSoft: "#302850",
       metal: "#8A8A92",
     },
     C: {
       label: "Premium Editorial",
-      bg: "#111111",
-      surface: "#1A1A1A",
+      bg: "#0E0E12",
+      surface: "#16161C",
       fg: "#EDEDED",
       muted: "rgba(237,237,237,0.55)",
-      accent: "#1F6B4F",
-      accentSoft: "#C4898E",
+      accent: "#C0C0C8",
+      accentSoft: "#5C1520",
       metal: "#C0C0C8",
     },
     D: {
       label: "Contemporary Indian",
-      bg: "#1B3022",
-      surface: "#15261B",
+      bg: "#5C1520",
+      surface: "#3D0E16",
       fg: "#F8F4EC",
-      muted: "#D5D8C8",
-      accent: "#C9893A",
-      accentSoft: "#E8C17A",
+      muted: "#E8D5D0",
+      accent: "#E8C17A",
+      accentSoft: "#C0C0C8",
       floral: "#D4A5A5",
       metal: "#C0C0C8",
     },
   },
   /** Dummy contact for preview UI only */
   placeholders: {
-    whatsapp: "919876543210",
-    whatsappDisplay: "+91 98765 43210",
+    whatsapp: "919063235406",
+    whatsappDisplay: "+91 90632 35406",
     email: "hello@nithyam.example",
-    phone: "+91 98765 43210",
+    phone: "+91 90632 35406",
     city: "Hyderabad, India",
   },
 } as const;
@@ -99,22 +114,22 @@ export const designs = [
   {
     id: "A" as const,
     label: "Classic Luxury",
-    subtitle: "Centred classic look · gold on black · ceremonial",
+    subtitle: "Brand navy · Baskerville · silver foil accents",
   },
   {
     id: "B" as const,
     label: "Modern Minimal",
-    subtitle: "Split hero · light navigation · airy shop",
+    subtitle: "White field · lotus pattern · navy mark",
   },
   {
     id: "C" as const,
     label: "Premium Editorial",
-    subtitle: "Magazine masthead · bold type · lookbook",
+    subtitle: "Magazine masthead · Trajan caps · lookbook",
   },
   {
     id: "D" as const,
     label: "Contemporary Indian",
-    subtitle: "Forest immersion · lotus · storytelling",
+    subtitle: "Burgundy heritage · ritual silver · storytelling",
   },
 ];
 

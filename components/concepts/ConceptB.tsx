@@ -1,19 +1,28 @@
 "use client";
 
-import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { brand } from "@/lib/brand";
-import {
-  featuredProducts,
-  formatSamplePrice,
-  heroImages,
-  products,
-} from "@/lib/products";
+import { featuredProducts, products } from "@/lib/products";
 import { Breadcrumbs, buildPageCrumbs } from "@/components/shared/Breadcrumbs";
-import { ProductCard } from "@/components/shared/ProductCard";
-import { SampleBadge } from "@/components/shared/SampleBadge";
+import { Reveal } from "@/components/shared/Reveal";
+import { SearchModal } from "@/components/shared/SearchModal";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { SilverRatesView } from "@/components/shared/SilverRatesView";
-import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
+import { BagDrawer } from "@/components/concepts/b/BagDrawer";
+import { ContactPageB } from "@/components/concepts/b/ContactPageB";
+import { HeroBannerB } from "@/components/concepts/b/HeroBannerB";
+import { MobileLoginModal } from "@/components/concepts/b/MobileLoginModal";
+import { PolarizedFavourites } from "@/components/concepts/b/PolarizedFavourites";
+import { PolarizedShopCard } from "@/components/concepts/b/PolarizedShopCard";
+import { ProductDetailB } from "@/components/concepts/b/ProductDetailB";
+import { SiteFooterB } from "@/components/concepts/b/SiteFooterB";
+import { StoryShowcaseB } from "@/components/concepts/b/StoryShowcaseB";
+import { TestimonialsB } from "@/components/concepts/b/TestimonialsB";
+import {
+  isProfileComplete,
+  useAuthSession,
+} from "@/components/concepts/b/useAuthSession";
+import { useCart } from "@/components/concepts/b/useCart";
 import type { ConceptProps } from "./types";
 
 const links = [
@@ -22,6 +31,14 @@ const links = [
   { id: "about" as const, label: "About" },
   { id: "contact" as const, label: "Contact" },
 ];
+
+const shopMenuItems = [
+  { id: "wedding", label: "Wedding Collection" },
+  { id: "pooja", label: "Pooja Articles" },
+  { id: "gifting", label: "Gifting" },
+  { id: "coins", label: "Coins & bars" },
+  { id: "divine", label: "Devine Collections" },
+] as const;
 
 const crumbLabels = {
   shop: "Shop",
@@ -37,238 +54,206 @@ export function ConceptB({
   activeProduct,
   onOpenProduct,
 }: ConceptProps) {
+  const [shopCategoryId, setShopCategoryId] = useState<string | null>(null);
+  const [loginOpen, setLoginOpen] = useState(false);
+  const [loginMode, setLoginMode] = useState<"login" | "profile">("login");
+  const [bagOpen, setBagOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [checkoutNote, setCheckoutNote] = useState(false);
+  const { user, ready, login, updateProfile, logout, profileComplete } =
+    useAuthSession();
+  const {
+    lines,
+    count: bagCount,
+    add: addToCart,
+    setQty,
+    remove,
+    clear,
+  } = useCart();
+  const PAGE_SIZE = 4;
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   const headerTone = page === "home" ? "overlay-light" : "solid-light";
   const crumbs = buildPageCrumbs({
     page,
     labels: crumbLabels,
     productName: activeProduct.name,
+    productSku: activeProduct.sku,
     onNavigate,
   });
+  const activeShopCategory =
+    shopMenuItems.find((c) => c.id === shopCategoryId)?.label ?? null;
+
+  function openLogin() {
+    setLoginMode("login");
+    setLoginOpen(true);
+  }
+
+  function openProfile() {
+    setLoginMode("profile");
+    setLoginOpen(true);
+  }
+
+  useEffect(() => {
+    if (page !== "shop") return;
+    setVisibleCount(PAGE_SIZE);
+  }, [page, shopCategoryId, PAGE_SIZE]);
+
+  const loadMore = useCallback(() => {
+    setVisibleCount((n) => Math.min(products.length, n + PAGE_SIZE));
+  }, [PAGE_SIZE]);
+
+  useEffect(() => {
+    if (page !== "shop") return;
+    const node = loadMoreRef.current;
+    if (!node || visibleCount >= products.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) loadMore();
+      },
+      { rootMargin: "240px 0px" },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [page, visibleCount, loadMore]);
 
   return (
     <div
-      className={`relative bg-[#FAF8F7] text-[#161616] [--font-display:var(--font-outfit)] ${
-        page === "product" ? "h-svh overflow-hidden" : "min-h-dvh"
-      }`}
+      className="concept-b relative flex min-h-dvh w-full max-w-[100vw] flex-col overflow-x-clip bg-[#FAF8F7] text-[#161616] [--font-display:var(--font-baskerville)]"
     >
       <SiteHeader
         page={page}
-        onNavigate={onNavigate}
+        onNavigate={(next) => {
+          if (next !== "shop") setShopCategoryId(null);
+          onNavigate(next);
+        }}
         links={links}
         logoSrc={brand.logos.indigo}
         tone={headerTone}
+        shopMenuItems={shopMenuItems}
+        onShopCategory={(id) => {
+          setShopCategoryId(id);
+          onNavigate("shop");
+        }}
+        loginLabel={user ? "Profile" : "Login"}
+        accountActive={!!user}
+        accountNeedsAttention={!!user && !profileComplete}
+        onLoginClick={() => {
+          if (user) openProfile();
+          else openLogin();
+        }}
+        bagCount={bagCount}
+        onBagClick={() => setBagOpen(true)}
+        onSearchClick={() => setSearchOpen(true)}
       />
 
       {page === "home" && (
         <>
-          {/* Exact viewport split - header overlays; one screen on mobile, no overflow */}
-          <section className="grid h-[100svh] min-h-[100svh] w-full grid-rows-[minmax(0,1fr)_minmax(0,1.15fr)] overflow-hidden supports-[height:100dvh]:h-[100dvh] supports-[height:100dvh]:min-h-[100dvh] lg:grid-cols-2 lg:grid-rows-none">
-            <div className="relative flex min-h-0 flex-col justify-end bg-[#FAF8F7] px-6 pb-10 pt-24 sm:px-10 sm:pb-14 sm:pt-28 lg:px-16 lg:pb-20 xl:px-20">
-              <h1 className="max-w-md font-[family-name:var(--font-outfit)] text-3xl font-light leading-[1.08] tracking-tight text-[#0A0A0A] sm:text-4xl md:text-5xl xl:text-6xl">
-                Silver,
-                <br />
-                simply shown.
-              </h1>
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#5A5A63] sm:mt-5">
-                Oxidised finishes, soft rose light - jewellery without the noise.
-              </p>
-              <button
-                type="button"
-                onClick={() => onNavigate("shop")}
-                className="mt-6 w-fit bg-[#302850] px-7 py-3.5 text-xs uppercase tracking-[0.16em] text-white transition hover:bg-[#241E3D] sm:mt-8"
-              >
-                Shop the collection
-              </button>
-            </div>
-            <div className="relative min-h-0 overflow-hidden">
-              <Image
-                src={heroImages.B}
-                alt="Polished silver bangles on linen - lifestyle"
-                fill
-                priority
-                className="object-cover"
-                style={{ objectPosition: "68% 42%" }}
-                sizes="(max-width:1024px) 100vw, 50vw"
-              />
-            </div>
-          </section>
+          <HeroBannerB onNavigate={onNavigate} />
 
-          <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4A5A5]">
-                  Fresh picks
-                </p>
-                <h2 className="mt-2 font-[family-name:var(--font-outfit)] text-3xl font-light">
-                  Favourites for now
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => onNavigate("shop")}
-                className="shrink-0 text-xs uppercase tracking-[0.14em] text-[#302850]"
-              >
-                View all →
-              </button>
-            </div>
-            <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:mt-14 md:grid-cols-4 md:gap-x-8">
-              {featuredProducts.slice(0, 4).map((p) => (
-                <ProductCard
-                  key={p.id}
-                  product={p}
-                  layout="minimal"
-                  onOpen={onOpenProduct}
-                />
-              ))}
-            </div>
-          </section>
+          <PolarizedFavourites
+            products={featuredProducts.slice(0, 4)}
+            onOpen={onOpenProduct}
+            onViewAll={() => onNavigate("shop")}
+          />
 
-          <section className="grid min-h-[60svh] lg:grid-cols-2">
-            <div className="relative min-h-[44svh] overflow-hidden lg:min-h-full">
-              <Image
-                src={heroImages.BProduct}
-                alt="Nithyam silver idol - close crop"
-                fill
-                className="object-cover"
-                style={{ objectPosition: "center 28%" }}
-                sizes="50vw"
-              />
-            </div>
-            <div className="flex flex-col justify-center bg-white px-6 py-14 sm:px-10 lg:px-16">
-              <h2 className="max-w-sm font-[family-name:var(--font-outfit)] text-3xl font-light leading-snug">
-                Let the piece speak for itself.
-              </h2>
-              <p className="mt-5 max-w-sm text-sm leading-7 text-[#5A5A63]">
-                A clean layout that puts the silver first.
-              </p>
-              <button
-                type="button"
-                onClick={() => onNavigate("about")}
-                className="mt-8 w-fit text-xs uppercase tracking-[0.16em] text-[#302850] underline underline-offset-8"
-              >
-                Know Nithyam
-              </button>
-            </div>
-          </section>
+          <StoryShowcaseB
+            onNavigate={onNavigate}
+            onBrowseCollection={(id) => {
+              setShopCategoryId(id);
+              onNavigate("shop");
+            }}
+          />
+
+          <TestimonialsB />
         </>
       )}
 
       {page === "shop" && (
-        <section className="mx-auto max-w-6xl px-5 py-10 md:px-8 md:py-14">
-          <Breadcrumbs items={crumbs} tone="light" />
-          <h1 className="font-[family-name:var(--font-outfit)] text-3xl font-light md:text-4xl">
-            Shop
-          </h1>
-          <p className="mt-1 text-sm text-[#6B6B73]">Sample pricing only</p>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
-            {products.map((p) => (
-              <ProductCard
-                key={p.id}
-                product={p}
-                layout="compact"
-                onOpen={onOpenProduct}
-              />
-            ))}
+        <section className="brand-pattern-light-soft pb-[var(--space-section)] pt-10 md:pt-14">
+          <div className="shell">
+            <Breadcrumbs items={crumbs} tone="light" />
+            <h1 className="font-[family-name:var(--font-baskerville)] text-[length:var(--type-display)] text-[#181049]">
+              {activeShopCategory ?? "Shop"}
+            </h1>
+            <p className="mt-1 text-sm text-[#6B6B73]">
+              {activeShopCategory
+                ? "Sample pricing only · category from Shop menu"
+                : "Sample pricing only"}
+            </p>
+            <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-[#9A9AA3] sm:hidden">
+              Swipe images · 4 in view
+            </p>
+            <div className="mt-6 grid grid-cols-2 items-start gap-x-3 gap-y-5 sm:mt-8 sm:gap-x-5 sm:gap-y-7 md:grid-cols-3 lg:grid-cols-4 xl:gap-x-6 xl:gap-y-8">
+              {products.slice(0, visibleCount).map((p, i) => (
+                <Reveal key={p.id} delay={(i % 4) * 70}>
+                  <PolarizedShopCard
+                    product={p}
+                    priority={i < 4}
+                    onOpen={onOpenProduct}
+                    onAddToCart={(product) => {
+                      addToCart(product.id, 1);
+                      setBagOpen(true);
+                    }}
+                  />
+                </Reveal>
+              ))}
+            </div>
+            {visibleCount < products.length ? (
+              <div
+                ref={loadMoreRef}
+                className="flex flex-col items-center gap-3 py-10"
+              >
+                <p className="text-[10px] uppercase tracking-[0.14em] text-[#9A9AA3]">
+                  Loading more…
+                </p>
+                <button
+                  type="button"
+                  onClick={loadMore}
+                  className="anim-cta text-xs uppercase tracking-[0.14em] text-[#181049] underline underline-offset-4"
+                >
+                  Load more products
+                </button>
+              </div>
+            ) : (
+              <p className="py-10 text-center text-[10px] uppercase tracking-[0.14em] text-[#9A9AA3]">
+                {products.length} pieces · end of list
+              </p>
+            )}
           </div>
         </section>
       )}
 
       {page === "product" && (
-        <section className="mx-auto flex h-[calc(100svh-4.5rem)] w-full max-w-6xl flex-col overflow-hidden px-4 pb-3 pt-3 sm:h-[calc(100svh-5rem)] sm:px-6 md:px-8 md:pb-4 md:pt-4">
-          <Breadcrumbs items={crumbs} tone="light" />
-          <div className="mt-2 grid min-h-0 flex-1 gap-4 overflow-y-auto md:grid-cols-12 md:items-stretch md:gap-6 md:overflow-hidden">
-            <div className="relative flex min-h-[42svh] items-center justify-center bg-[#ECECEF] md:col-span-7 md:min-h-0">
-              <Image
-                src={activeProduct.image}
-                alt={activeProduct.name}
-                fill
-                className="object-contain p-3 sm:p-5"
-                sizes="(max-width:768px) 100vw, 60vw"
-                priority
-              />
-            </div>
-            <div className="flex flex-col justify-center md:col-span-5 md:overflow-y-auto">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#9A9AA3]">
-                {activeProduct.sku}
-              </p>
-              <h1 className="mt-2 font-[family-name:var(--font-outfit)] text-2xl font-light sm:text-3xl">
-                {activeProduct.name}
-              </h1>
-              <p className="mt-3 text-sm leading-6 text-[#5A5A63]">
-                {activeProduct.blurb}
-              </p>
-              <div className="mt-4 flex items-center gap-2">
-                <p className="text-lg">
-                  {formatSamplePrice(activeProduct.samplePriceInr)}
-                </p>
-                <SampleBadge />
-              </div>
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                <WhatsAppButton
-                  sku={activeProduct.sku}
-                  className="!px-4 !py-2.5 !text-xs"
-                />
-                <button
-                  type="button"
-                  onClick={() => onBack("shop")}
-                  className="border border-[#D0D0D6] px-4 py-2.5 text-xs"
-                >
-                  Back
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ProductDetailB
+          product={activeProduct}
+          crumbs={crumbs}
+          onBack={() => onBack("shop")}
+          isLoggedIn={!!user}
+          onRequireLogin={() => {
+            openLogin();
+          }}
+          onAddToCart={(p, qty) => {
+            addToCart(p.id, qty);
+            setBagOpen(true);
+          }}
+        />
       )}
 
       {page === "about" && (
-        <section className="mx-auto max-w-2xl px-5 py-20 md:px-8 md:py-24">
+        <Reveal as="section" className="shell max-w-3xl py-[var(--space-section)]">
           <Breadcrumbs items={crumbs} tone="light" />
-          <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-light">
+          <h1 className="font-[family-name:var(--font-baskerville)] text-[length:var(--type-display)] text-[#181049]">
             About us
           </h1>
-          <p className="mt-8 text-base leading-8 text-[#4A4A52]">
+          <p className="mt-8 text-[length:var(--type-body)] leading-8 text-[#4A4A52]">
             Nithyam is handcrafted silver jewellery by PMJ Jewels. More of our story will
             appear here shortly.
           </p>
-        </section>
+        </Reveal>
       )}
 
-      {page === "contact" && (
-        <section className="mx-auto max-w-md px-5 py-20 md:px-8 md:py-24">
-          <Breadcrumbs items={crumbs} tone="light" />
-          <h1 className="font-[family-name:var(--font-outfit)] text-4xl font-light">
-            Contact us
-          </h1>
-          <form className="mt-10 space-y-4" onSubmit={(e) => e.preventDefault()}>
-            <input
-              className="w-full border border-[#E0DCD9] bg-white px-4 py-3 text-sm outline-none focus:border-[#302850]"
-              placeholder="Your name"
-              aria-label="Your name"
-            />
-            <input
-              className="w-full border border-[#E0DCD9] bg-white px-4 py-3 text-sm outline-none focus:border-[#302850]"
-              placeholder="Email address"
-              aria-label="Email address"
-            />
-            <textarea
-              className="min-h-28 w-full border border-[#E0DCD9] bg-white px-4 py-3 text-sm outline-none focus:border-[#302850]"
-              placeholder="Your message"
-              aria-label="Your message"
-            />
-            <button
-              type="submit"
-              className="w-full bg-[#302850] py-3 text-xs uppercase tracking-[0.16em] text-white"
-            >
-              Send message (preview)
-            </button>
-          </form>
-          <WhatsAppButton className="mt-6 w-full" />
-          <p className="mt-6 text-xs text-[#9A9AA3]">
-            WhatsApp {brand.placeholders.whatsappDisplay} (sample number)
-          </p>
-        </section>
-      )}
+      {page === "contact" && <ContactPageB crumbs={crumbs} />}
 
       {page === "silver" && (
         <SilverRatesView
@@ -278,10 +263,72 @@ export function ConceptB({
         />
       )}
 
-      {page !== "product" ? (
-        <footer className="border-t border-[#E8E4E2] px-5 py-10 text-center text-xs text-[#9A9AA3]">
-          {brand.parentLine}
-        </footer>
+      <SiteFooterB onNavigate={onNavigate} />
+
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        products={products}
+        onOpenProduct={onOpenProduct}
+      />
+
+      <MobileLoginModal
+        open={loginOpen}
+        mode={loginMode}
+        existingUser={user}
+        onClose={() => setLoginOpen(false)}
+        onLogout={() => {
+          logout();
+        }}
+        onSuccess={(next) => {
+          if (loginMode === "profile") updateProfile(next);
+          else login(next);
+          setLoginOpen(false);
+        }}
+      />
+
+      <BagDrawer
+        open={bagOpen}
+        onClose={() => {
+          setBagOpen(false);
+          setCheckoutNote(false);
+        }}
+        lines={lines}
+        products={products}
+        onSetQty={setQty}
+        onRemove={remove}
+        user={user}
+        profileComplete={profileComplete}
+        onLogin={() => {
+          setBagOpen(false);
+          openLogin();
+        }}
+        onEditProfile={() => {
+          setBagOpen(false);
+          openProfile();
+        }}
+        onCheckout={() => {
+          if (!profileComplete) {
+            setBagOpen(false);
+            openProfile();
+            return;
+          }
+          setCheckoutNote(true);
+          clear();
+        }}
+      />
+
+      {checkoutNote ? (
+        <div className="fixed bottom-4 left-1/2 z-[95] w-[min(92vw,24rem)] -translate-x-1/2 rounded-sm bg-[#181049] px-4 py-3 text-center text-xs text-white shadow-lg">
+          Order preview placed · proforma will follow.{" "}
+          <button
+            type="button"
+            className="underline"
+            onClick={() => setCheckoutNote(false)}
+          >
+            Dismiss
+          </button>
+        </div>
       ) : null}
     </div>
   );

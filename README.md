@@ -30,7 +30,7 @@ Colour/typography cues were derived from photography (no stakeholder hex handoff
 - Studio photos - forest/emerald backdrops (`#1B3022`, `#245448`), oxidised silver greys, soft rose florals (`#D4A5A5`), warm gold bokeh (`#B8883A`), gem accents (emerald `#1F6B4F`, ruby `#7A1F2B`)
 - Per-concept palettes in `lib/brand.ts` → `conceptPalettes`
 
-Dummy WhatsApp for enquire UI: **+91 98765 43210**
+Contact / WhatsApp: **+91 90632 35406**
 
 ## Design switcher (internal)
 

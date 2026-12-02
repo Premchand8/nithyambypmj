@@ -159,18 +159,50 @@ export const sampleTestimonials = [
     quote:
       "The oxidised finish feels like an heirloom - quiet luxury for our pooja room.",
     name: "Ananya R.",
+    place: "Hyderabad",
+    rating: 5,
+    product: "Silver Idol",
+    image: "/references/SIDL909767.webp",
     note: "Sample testimonial",
   },
   {
     quote:
       "Packaging and detailing were better than I expected for silver idols.",
     name: "Karthik M.",
+    place: "Bengaluru",
+    rating: 5,
+    product: "Divine Trinity",
+    image: "/references/01.webp",
     note: "Sample testimonial",
   },
   {
     quote:
       "A thoughtful gift - the craftsmanship shows in every petal and chain.",
     name: "Meera S.",
+    place: "Chennai",
+    rating: 5,
+    product: "Gift Set",
+    image: "/references/SGFT920794.webp",
+    note: "Sample testimonial",
+  },
+  {
+    quote:
+      "We placed the jhoola in our mandir the same evening. It feels made to stay.",
+    name: "Priya & Arjun",
+    place: "Mumbai",
+    rating: 5,
+    product: "Krishna Jhoola",
+    image: "/references/04.webp",
+    note: "Sample testimonial",
+  },
+  {
+    quote:
+      "Feels refined without trying too hard - exactly the silver we wanted for home.",
+    name: "Neha V.",
+    place: "Pune",
+    rating: 4,
+    product: "Accent Piece",
+    image: "/references/SACS913290.webp",
     note: "Sample testimonial",
   },
 ];
@@ -183,6 +215,5 @@ export function whatsappEnquiryUrl(sku?: string) {
   const text = sku
     ? `Namaste Nithyam, I would like to enquire about ${sku}.`
     : "Namaste Nithyam, I would like to enquire about your silver jewellery collection.";
-  // Dummy preview number (+91 98765 43210) - replace with live WhatsApp when ready
-  return `https://wa.me/919876543210?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/919063235406?text=${encodeURIComponent(text)}`;
 }

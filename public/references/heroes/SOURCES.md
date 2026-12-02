@@ -30,6 +30,37 @@ Atmospheric backups only; primary banners favour brand + matched AI lifestyle:
 - `unsplash-jewellery-dark.jpg`, `unsplash-green-plant-jewels.jpg`
 - Older `hero-silver-hands.jpg`, `hero-lifestyle-rose.jpg`, and related `hero-*.jpg` files
 
+## Mobile portrait heroes (`heroes/mobile/`)
+
+Portrait Unsplash crops (≈1080×1620) for full-bleed mobile banners - desktop still uses brand / lifestyle assets.
+
+| Banner | File | Notes |
+|--------|------|-------|
+| Craft | `mobile-silver-bracelets.jpg` | Layered silver necklaces + rings lifestyle |
+| Divine | `mobile-banner-2.jpg` | Ornate earrings on tropical leaf |
+| Heirloom | `mobile-silver-rings.jpg` | Diamond ring macro on dark ground |
+| Gifting | `mobile-banner-1.jpg` | Pearl necklace in gift box |
+
+Extras kept for reuse: `mobile-banner-3.jpg`, `mobile-banner-4.jpg`, `mobile-silver-hands.jpg`, `mobile-silver-neck.jpg`, `mobile-silver-flat.jpg`, `mobile-silver-chain.jpg`.
+
+## Desktop home heroes (`heroes/desktop/`)
+
+AI-generated 16:9 silver product creatives for Concept B desktop split hero (right panel):
+
+| Banner | File | Subject |
+|--------|------|---------|
+| Craft | `desktop-craft-silver.jpg` | Silver bangles + chain on linen |
+| Divine | `desktop-divine-silver.jpg` | Silver Ganesha idol, diya bokeh |
+| Heirloom | `desktop-jhoola-silver.jpg` | Krishna jhoola on velvet + marigolds |
+| Gifting | `desktop-gift-silver.jpg` | Silver gift set in burgundy box |
+
+## Collection banner boxes (`heroes/collections/`)
+
+Landscape Unsplash crops (≈1600×1000) for Shop-by-collection polarized boxes - desktop uses `aspect-[16/10]` / `16/9` so banners fill like real hero panels. Mixed with brand idol/jhoola/gift crops in the swipe set.
+
+- `banner-divine-*.jpg`, `banner-pooja-*.jpg`, `banner-gift-*.jpg`, `banner-wedding-*.jpg`
+- Portrait extras in the same folder kept for alternate angles
+
 ## Note
 
-AI images match Nithyam palette (silver, forest green, rose, warm gold) and were generated for full-bleed hero use where portrait product shots cropped poorly. Brand photography is preferred whenever the crop fills the frame well.
+AI images match Nithyam palette (silver, forest green, rose, warm gold) and were generated for full-bleed hero use where portrait product shots cropped poorly. Collection boxes use Unsplash landscapes on desktop so banners fill the 2×2 grid cleanly; brand product shots remain in the angle sets for authenticity.
